@@ -1,0 +1,11 @@
+﻿{
+	"name":	"Mikel - AI",
+	"id":	"mikel_ai",
+	"version":	"0.0.3",
+	"supported_game_version":	"1.0.x",
+	"short_description":	"My AI mod",
+	"tags":	["Balance"],
+	"relationships":	[],
+	"game_custom_data":	{
+}
+}
