@@ -3,81 +3,161 @@
 }
 
 NCountry = {
-	REBEL_MONTHLY_POWER_SCALE = 0.002 # (0.001)
-	NATIONALISM_BASE_PROGRESS = 0.005 # (0.025)
+	REBEL_MONTHLY_POWER_SCALE = 0.003 # (0.001)
+	NATIONALISM_BASE_PROGRESS = 0.1 # (0.025)
 	REBEL_MONTHLY_FOREIGN_SUPPORT_SCALE = 0.03 # (0.01)  
 	REBEL_DYNASTY_SUPPORT = 0.003 # (0.001)
-	REBEL_ESTATE_INVEST_IMPACT_PER_POP = 0.02 # (0.01)
+	REBEL_ESTATE_INVEST_IMPACT_PER_POP = 0.01 # (0.01)
 	REBEL_LACK_OF_CONTROL_FACTOR = 0.05 # (0.005)
 	REBEL_ESTATE_POWER_FACTOR = 0.05 # (0.05)
 }
 
 NAI = {
     # WAR BEHAVIOUR
-	USE_REGULARS_IN_WAR_WEIGHT_MULT = 40
-	USE_MERCENARIES_IN_WAR_WEIGHT_MULT = 10
-	USE_LEVIES_IN_WAR_WEIGHT_MULT = 5
-	HUNT_ARMIES_AI_WAR_GOAL_VALUE = 4
-	HUNT_ARMIES_AI_CAPITAL_VALUE = 2
-	HUNT_ARMIES_AI_PROVINCE_CAPITAL_VALUE = 1.0
+	USE_REGULARS_IN_WAR_WEIGHT_MULT = 20 # (10)
+	USE_LEVIES_IN_WAR_WEIGHT_MULT = 5 # (5)
+	USE_MERCENARIES_IN_WAR_WEIGHT_MULT = 10 # (1)
+
+	AI_UTILITY_PER_CAPITA_THRESHOLD = 0.15 # (0.25) when a location has less than this amount of available peasants start favouring utility per capita
+	AI_UTILITY_PER_CAPITA_BASE_EMPLOYMENT = 0.5 # (0.3) employment number to normalize against, employing more is penalized and employing less is encouraged
+
+	AI_UPGRADE_BUILDING_UTILITY = 0.02 # (0.001) score from upgrading buildings, becomes relevant when new building choices run out due to lack of pops
+
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.15 # (0.02) allowed to build the same type of building in 15% of our locations in parallel
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_MINIMUM = 10 # (3) minimum allowed of parallel construction of the same type of building
+	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.5 # (0.05) Allowed to start new constructions in 50% of our locations each monthly tick
+
+	#ESTATES
+	AI_ESTATE_SATISFACTION_TARGET_FOR_GRANTING_PRIVILEGES = 0.6 # (0.55) when below this target satisfaction (excluding temp modifiers) we want to grant a privilege
+
+	# WAR ECONOMY
+	SHIP_RECRUITMENT_COST_FACTOR = 0.5 # (0.2) multiplier for how much we care about the cost of ships vs budget
+	REGIMENT_RECRUITMENT_COST_FACTOR = 0.5 # (0.5) multiplier for how much we care about the cost of regiments vs budget
+
+	MONTHLY_MANPOWER_MAXIMUM_VALUE = 0.2 # (0.2) The maximum value the manpower scale curve can reach
+	MONTHLY_MANPOWER_PER_BASE_TAX_REFERENCE = 0.024 # (0.024) This is how big manpower pool AI wants based on their tax base
+	MAXIMUM_MANPOWER_MAXIMUM_VALUE = 5 # (5) This is how hard they will try to reach their manpower pool target
+	AI_ESSENTIAL_MANPOWER_UTILITY_VALUE = 0.25 # (0.25) This is how hard they will try to reach their essential manpower pool target, which is enough to maintain their armies and have enough replenishment to rebuild them fast
+
+	MONTHLY_SAILORS_PER_BASE_TAX_REFERENCE = 0.00048 # (0.00048) This much monthly_sailors per tax base will be used as "default" reference
+
+	MAX_LOAN_FOR_TROOPS = 0.25 # (0) How many % in debt the AI can be before they stop buying troops with loans
+
+	AI_ALLOWED_NAVAL_CONSTRUCTIONS_TAX_BASE_DIVIDER = 50 # (100) Taxbase divided by this is how many parallel fleet constructions AI is allowed
+	AI_ALLOWED_ARMY_CONSTRUCTIONS_TAX_BASE_DIVIDER = 50 # (100) Taxbase divided by this is how many parallel armies constructions AI is allowed
+	
+	FLEET_REPAIR_THRESHOLD = 0.75 # (0.90) if a fleet average strength is below this threshold the fleet will repair
+
+	HUNT_ARMIES_MAX_RADIUS = 25 # (20)
+	HUNT_ARMIES_STAY_PRIO = 0.01 # (0.05) This number works like a threshold for how important tasks should be for the AI to leave base
+	HUNT_ARMIES_CONFRONT_FACTOR = 5.0 # (2.0) This factor determines how likely the AI is to initiate a battle, as opposed to just staying close by 
+	HUNT_ARMIES_WIN_CHANCE_SPLIT = 0.99 # (0.99) Split up the army if it has more than this win chance
+	HUNT_ARMIES_MAX_SPLINTERS = 3 # (6) Don't split into more armies than this
+	HUNT_ARMIES_PRESENCE_RADIUS = 3 # (3) Consider armies this far away
+	HUNT_ARMIES_DESIRED_STRENGTH_MULT = 1.1 # (1.5) We want this number times the enemy strength
+
+	HUNT_ARMIES_AI_MAX_DISTANCE = 8 # (3) Maximum distance AI will have between base location and important province
+	HUNT_ARMIES_AI_RADIUS_BUFFER = 2 # (2) Additional objective radius
+	HUNT_ARMIES_AI_MAX_NUM_OBJECTIVES = 5 # (5) How many simultaneous HUNT_ARMIES objectives the AI will have at most (soft cap)
+	HUNT_ARMIES_AI_WAR_GOAL_VALUE = 4.0 # (1.0)
+	HUNT_ARMIES_AI_CAPITAL_VALUE = 2.0 # (1.0)
+	HUNT_ARMIES_AI_PROVINCE_CAPITAL_VALUE = 2.0 # (1.0)
+	HUNT_ARMIES_AI_ENEMY_VALUE_FACTOR = 0.8 # (0.5)
+	HUNT_ARMIES_AI_REACHABLE_FACTOR = 20 # (10)
+
+	HUNT_NAVIES_DESIRED_STRENGTH_MULT = 1.25 # (1.5) We want this number times the enemy strength
+
+	BATTLE_WIN_CHANCE_SENSITIVITY = 20 # (16)
+	BATTLE_WIN_CHANCE_ENEMY_BIAS = 1.2 # (1.1)
+	BATTLE_WIN_CHANCE_GENERAL_MIL_FACTOR = 0.25 # (0.25) -> 100 MIL ~ 25% bigger army
+	BATTLE_WIN_CHANCE_ADMIRAL_SKILL_FACTOR = 0.25 # (0.25) -> 100 Dip ~ 25% better fleet
+	INITIATIVE_COMBAT_STRENGTH_FACTOR = 0.03 # (0.025) -> 10 initiative ~25% better army
+
+	AI_MAINTENANCE_BUDGET_RATIO = 0.4 # (0.2) How much of monthly income is allocated for maintenance budget of armies and navies
+	AI_MAINTENANCE_BUDGET_RATIO_AGE_INCREASE = 0.05	# (0.025) how much every age adds.
+
+	PEACE_MAKE_SUBJECT_BASE_FACTOR = 1.75 # (0.8)
+	PEACE_MAKE_SUBJECT_OTHER_DOMINANT_CULTURE = 5.2 # (1.2)
+	PEACE_MAKE_SUBJECT_OTHER_DOMINANT_RELIGION = 5.2 # (1.2)
+	PEACE_MAKE_SUBJECT_TOO_MUCH_TO_INTEGRATE = 2.5 # (1.5)
+	PEACE_MAKE_SUBJECT_REVOLT_WAR = 0.01 # (0) If the target is a rebellious province
+
+	AI_ANNEX_SUBJECT_DISTANCE_THRESHOLD = 25 # (50) How far it can be between borders until AI does not want to annex a subject
+	AI_ANNEX_SUBJECT_BORDERING_CONTROL_NEEDED = 0.35 # (0.35) AI will only subjugate another country if they have at least this much bordering control
+	
+	TARGET_SAFE_ANTAGONISM_FOR_AI = 80 # (50) How much antagonism Ai is willing to take before getting a too much antagonism modifier
+	EXPECTED_WAR_SCORE_BASE = 75 # (25) How much warscore Ai expects to get in a war 
+	EARLY_PEACE_TIME_MONTHS = 24 # (4) How many months need to pass for Ai to lose the early war peace acceptance modifier
+	EARLY_PEACE_TIME_BASE = 50 # (10) How much negative acceptance is added by the early war modifier
+
+	IDEAL_WARSCORE_DIFFERENCE_THRESHOLD_TO_CONSIDER_PEACE = 50 # (20) If the current warscore is only X away from the ideal peace deal warscore, AI will try to make peace with that nation
+
+	PEACE_RELEASE_COUNTRY_GORE_FACTOR = -10 # (-3) multiplied by how many new country areas will be created
+
+	PEACE_CEDE_PROVINCE_GORE_FACTOR = -10 # (-3) multiplied by how many new country areas will be created
+
+	PEACE_CEDE_CITY_BASE_MULTIPLIER = 0.25 # (0.5) Prefer taking provinces not cities
+
+	DEFAULT_REGULAR_ARMY_PREFERENCE = 1 # (0) Default number at 0% War Balance
+	DEFAULT_LEVY_ARMY_PREFERENCE = 0.25 # (1) 
+	DEFAULT_MERCENARY_ARMY_PREFERENCE = 0.5 # (1)
+
+	REGULAR_ARMY_PREFERENCE_FACTOR = -1 # (0) How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
+	LEVY_ARMY_PREFERENCE_FACTOR = 0.75 # (1) With negative numbers the reliance on those units will grow instead.
+	MERCENARY_ARMY_PREFERENCE_FACTOR = 1.33 # (1)
+
+	DEFAULT_REGULAR_NAVY_PREFERENCE = 1 # (1)
+	DEFAULT_LEVY_NAVY_PREFERENCE = 0.25 # (1)
+	DEFAULT_MERCENARY_NAVY_PREFERENCE = 0.5 # (1)
+	
+	REGULAR_NAVY_PREFERENCE_FACTOR = -1 # (0) How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
+	LEVY_NAVY_PREFERENCE_FACTOR = 0.75 # (0.5) With negative numbers the reliance on those units will grow instead.
+	MERCENARY_NAVY_PREFERENCE_FACTOR = 1.33 # (1.33)
+
+	MINIMUM_MONTHS_BETWEEN_EXPANSION = 4 # (6)
+
+	DEFAULT_AGGRESSIVENESS = 6.0 # (-1.05) Higher = more aggressive
+	POWER_BALANCE_AGGRESSIVENESS_FACTOR = 75 # (20) Higher = more aggressive against weak enemies, more cautious against strong enemies
+
+	DISTANT_WAR_BORDER_DISTANCE = 50 # (100)
+	DISTANT_WAR_CONQUEST_FACTOR = 0.2 # (0.1)
+	DISTANT_WAR_SUBJUGATION_FACTOR = 1 # (0.33)
+
+	NO_CASUS_BELLI_CONQUEST_FACTOR = 0.8 # (0.8)
+	NO_CASUS_BELLI_AND_NO_PARLIAMENT_CONQUEST_FACTOR = 0.25 # (0.25)
+
+	PEACE_DEAL_INTEGRATION_LIMIT_MULTIPLIER = 2 # (2)
+	PEACE_DEAL_ADDITIONAL_INTEGRATION_LIMIT = 2 # (0) If a peace deal would require more than (Cabinet size + PEACE_DEAL_ADDITIONAL_INTEGRATION_LIMIT) * PEACE_DEAL_INTEGRATION_LIMIT_MULTIPLIER to integrate it won't be accepted, set to -1 so the limit is ignored.
+	PEACE_DEAL_PROMISED_LAND_GUARANTEED_PARTICIPATION = 0.45 # (0.75) How much warscore share Ai expects and will give if it was promised or itself promised land based on war participation
+
+	AI_RELEASE_SUBJECT_AREA_MINIMUM_SIZE = 3 # (6) Minimum owner area size needed for an AI to release that area as a subject
 
 	
-	FLEET_REPAIR_THRESHOLD = 0.75 # if a fleet average strength is below this threshold the fleet will repair
-
-    # WAR ECONOMY
-	SHIP_RECRUITMENT_COST_FACTOR = 0.5 # multiplier for how much we care about the cost of ships vs budget
-	REGIMENT_RECRUITMENT_COST_FACTOR = 0.5 # multiplier for how much we care about the cost of regiments vs budget
-
-	MONTHLY_MANPOWER_PER_BASE_TAX_REFERENCE = 0.024 # This is how big manpower pool AI wants based on their tax base
-	MONTHLY_SAILORS_PER_BASE_TAX_REFERENCE = 0.00048 # This much monthly_sailors per tax base will be used as "default" reference
-
-	MAX_LOAN_FOR_TROOPS = 0.35 # How many % in debt the AI can be before they stop buying troops with loans
-
-
-	DEFAULT_REGULAR_ARMY_PREFERENCE = 1 #Default number at 0% War Balance
-	DEFAULT_LEVY_ARMY_PREFERENCE = 0.25
-	DEFAULT_MERCENARY_ARMY_PREFERENCE = 0.5
-
-	REGULAR_ARMY_PREFERENCE_FACTOR = 0 #How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
-	LEVY_ARMY_PREFERENCE_FACTOR = 0.75 #With negative numbers the reliance on those units will grow instead.
-	MERCENARY_ARMY_PREFERENCE_FACTOR = 0.9
-
-	DEFAULT_REGULAR_NAVY_PREFERENCE = 1
-	DEFAULT_LEVY_NAVY_PREFERENCE = 0.25
-	DEFAULT_MERCENARY_NAVY_PREFERENCE = 0.5
+	DEFAULT_CHANCE_OF_EXPANSION = 0.5 # (0.25) How likely AI is to start a war plan against other nations each month
 	
-	REGULAR_NAVY_PREFERENCE_FACTOR = 0 #How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
-	LEVY_NAVY_PREFERENCE_FACTOR = 0.75 #With negative numbers the reliance on those units will grow instead.
-	MERCENARY_NAVY_PREFERENCE_FACTOR = 1
+	SAFE_AMOUNT_OF_ANTAGONISM = 65 # (35) Ai will try not to expand above this, it's NOT their target antagonism when peacing out
+	SAFE_AMOUNT_OF_WAR_EXHAUSTION = 10 # (5) Ai will try not to expand above this WE
 
-	AI_MAINTENANCE_BUDGET_RATIO = 0.5 # How much of monthly income is allocated for maintenance budget of armies and navies
+	AI_CONQUER_DESIRE_DISTANCE_BASE = 50 # (5)
+	AI_CONQUER_DESIRE_DISTANCE_MULTIPLIER = -0.5 #Penalty for ai to attack targets far away
+	AI_CONQUER_DESIRE_NAVAL_DISTANCE_MULTIPLIER = -0.25 #Penalty for ai to attack targets far away over sea, smaller number means more likely to attack
+	AI_CONQUER_DESIRE_MAX = 200 
+	AI_CONQUER_DESIRE_THROUGH_SUBJECT_MULT = 1 # Score mult when you have to go through your subject to reach enemy
+	AI_CONQUER_DESIRE_CAPITAL_DISTANCE = 200 # After this map distance locations starts getting a penalty from being too far away from capital
+	AI_CONQUER_DESIRE_CAPITAL_DISTANCE_MIN_FACTOR = 0.5 # Minimum allowed multiplier from distance to capital
+	AI_CALL_ALLY_STRENGTH_BALANCE_THRESHOLD = 0.75 # AI will not call in allies if war balance is over this
+	
+	AI_GOVERNMENT_POWER_LOWER_LIMIT = 75 # (50)
 
-	# ECONOMIC BEHAVIOUR
-	AI_MAX_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.6 # maximum ratio of food locations that is allowed to be cities based on market average market food yield
+	AI_CONQUER_TREATY_DESIRE_FROM_WORTH_MULT = 2 # (5) 
+	AI_CONQUER_TREATY_DESIRE_NOT_WARGOAL_MULT = 0.5 # (0.5)
 
-	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.15 # allowed to build the same type of building in 2% of our locations in parallel
-	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_MINIMUM = 10 # minimum allowed of parallel construction of the same type of building
-	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.5 # Allowed to start new constructions in 5% of our locations each monthly tick
-
-	# GOVERNMENT
-	AI_GOVERNMENT_POWER_LOWER_LIMIT = 90 
-	AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD = 70 			# See defines below
-	AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD = 50 # See defines below
-	AI_SAVING_MODE_VERY_LOW_GOVERNMENT_POWER_GROWTH = 1.5 # Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD 
-	AI_SAVING_MODE_LOW_GOVERNMENT_POWER_GROWTH = 1 	# Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD 
-	AI_SAVING_MODE_HIGH_GOVERNMENT_POWER_GROWTH = 0.3 	# Government power growth per month target when government power is above AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD 
-
-	# CONQUEST DECISION MAKING
-	AI_RELEASE_SUBJECT_AREA_MINIMUM_SIZE = 3 # Minimum owner area size neede for an AI to release that area as a subject
-	SAFE_AMOUNT_OF_ANTAGONISM = 100 #Ai will try not to expand above this, it's NOT their target antagonism when peacing out
-	AI_ANNEX_SUBJECT_DISTANCE_THRESHOLD = 25 # How far it can be between borders until AI does not want to annex a subject
-	PEACE_RELEASE_COUNTRY_GORE_FACTOR = -10 #multiplied by how many new country areas will be created
-
-	# WAR SCORE AND PEACE DEALS
-	EXPECTED_WAR_SCORE_BASE = 75 #How much warscore Ai expects to get in a war 
-	IDEAL_WARSCORE_DIFFERENCE_THRESHOLD_TO_CONSIDER_PEACE = 50 #If the current warscore is only X away from the ideal peace deal warscore, AI will try to make peace with that nation
+	AI_TOO_STRONG_ALLY = 3 	# (1.25) Ai will try to avoid countries that would make the balance of power go above this fraction in comparison to their target strength when looking for allies against strong neighbors
+	AI_TOO_WEAK_ALLY = 0.5 	# (0.33) Ai will try to avoid countries that are below this fraction of our strength when looking for allies against strong neighbors
+	
+	AI_INDEPENDENCE_WAR_WIN_CHANCE = 0.1 # (0.25) Winchance above which AI will try to fight independence wars
 }
 
 NDiplomacy = {
-	ANTAGONISM_FOR_COALITION = 75
+	ANTAGONISM_FOR_COALITION = 60 # (50)
 }

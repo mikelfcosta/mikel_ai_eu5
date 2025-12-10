@@ -1,0 +1,83 @@
+﻿xorme_ai_force_border_claims = {
+    days_between_checks = 120
+    actor_trigger = {
+        is_ai = yes
+        has_any_active_disaster = no
+        is_during_bankruptcy = no
+        stability >= 15
+        num_of_diplomats >= 1
+        OR = {
+            great_power_score > 30
+            is_member_of_international_organization = international_organization:japanese_shogunate
+        }
+    }
+
+    recipient_trigger = {
+        NOT = { scope:recipient = { is_subject_of = scope:actor } }
+        NOT = { scope:recipient = { is_allied_with = { target = scope:actor } } }
+        NOT = { scope:recipient = { is_at_war_with = scope:actor } }
+        NOT = { scope:actor = { has_truce_with = scope:recipient } }
+        NOT = { scope:actor = { has_casus_belli_on = scope:recipient } }
+        scope:recipient = { is_independent_or_autonomous_subject = yes }
+        scope:actor = {
+            can_declare_war_on = scope:recipient
+            border_distance_to = {
+                country = scope:recipient
+                value < 30
+            }
+        }
+    }
+
+    recipient_priority = {
+        add = 0
+        if = {
+            limit = {
+                scope:actor = {
+                    any_owned_location = {
+                        any_neighbor_location = {
+                            owner ?= scope:recipient 
+                        }
+                    }
+                }
+            }
+            add = 150
+        }
+        else = {
+            add = -100
+        }
+        if = {
+            limit = {
+                scope:actor = {
+                    relative_strength = {
+                        target = scope:recipient
+                        value > 0.75
+                    }
+                }
+            }
+            add = 50
+        }
+        if = {
+            limit = { 
+                "scope:actor.conquer_desire(scope:recipient)" > 50
+            }
+            add = 10
+        }
+    }
+    pause_trigger = {
+        scope:actor = { at_war = yes }
+        scope:actor = { has_any_active_disaster = yes }
+        scope:actor = { is_during_bankruptcy = yes }
+    }
+    cancel_trigger = {
+        OR = {
+            scope:actor = { has_truce_with = scope:recipient }
+            scope:recipient = { is_allied_with = { target = scope:actor } }
+            scope:actor = { has_casus_belli_on = scope:recipient }
+        }
+    }
+    
+    spy_network_target = 20
+    destroy = yes
+    antagonise = yes
+    max_allowed = 2
+}
