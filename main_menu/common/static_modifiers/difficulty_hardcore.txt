@@ -16,19 +16,19 @@ difficulty_ai_nightmare = {
 	research_speed_modifier = 0.2 # (0.2)
 	global_estate_satisfaction_recovery = 0.005 # (0.003)
 	global_estate_target_satisfaction = 0.25 # (0.25)
-	trade_efficiency = huge_trade_efficiency_bonus # large_trade_efficiency_bonus = (0.2)
+	trade_efficiency = large_trade_efficiency_bonus # large_trade_efficiency_bonus = (0.2)
 	global_population_growth = 0.001 # (0.001)
 	global_pop_food_consumption = -0 # (0.2)
 
 	# new modifiers
-	global_crown_estate_power = 0.25 # (0)
-	country_cabinet_efficiency = 0.25 # (0)
-	legislative_efficiency = 0.25 # (0)
+	global_crown_estate_power = 0.10 # (0)
+	country_cabinet_efficiency = 0.10 # (0)
+	legislative_efficiency = 0.10 # (0)
 	
 	army_maintenance_cost = -0.25 # (0)
 	navy_maintenance_cost = -0.25 # (0)
 
 	
-	monthly_legitimacy = 0.1 # (0)
-	monthly_stability = 0.1 # (0)
+	monthly_legitimacy = 0.05 # (0)
+	monthly_stability = 0.05 # (0)
 }

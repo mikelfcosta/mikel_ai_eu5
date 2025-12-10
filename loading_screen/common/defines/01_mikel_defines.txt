@@ -2,9 +2,19 @@
 	MERCENARY_LEADER_BASE_PRICE = 25
 }
 
+NCountry = {
+	REBEL_MONTHLY_POWER_SCALE = 0.002 # (0.001)
+	NATIONALISM_BASE_PROGRESS = 0.005 # (0.025)
+	REBEL_MONTHLY_FOREIGN_SUPPORT_SCALE = 0.03 # (0.01)  
+	REBEL_DYNASTY_SUPPORT = 0.003 # (0.001)
+	REBEL_ESTATE_INVEST_IMPACT_PER_POP = 0.02 # (0.01)
+	REBEL_LACK_OF_CONTROL_FACTOR = 0.05 # (0.005)
+	REBEL_ESTATE_POWER_FACTOR = 0.05 # (0.05)
+}
+
 NAI = {
     # WAR BEHAVIOUR
-	USE_REGULARS_IN_WAR_WEIGHT_MULT = 20
+	USE_REGULARS_IN_WAR_WEIGHT_MULT = 40
 	USE_MERCENARIES_IN_WAR_WEIGHT_MULT = 10
 	USE_LEVIES_IN_WAR_WEIGHT_MULT = 5
 	HUNT_ARMIES_AI_WAR_GOAL_VALUE = 4
@@ -15,53 +25,53 @@ NAI = {
 	FLEET_REPAIR_THRESHOLD = 0.75 # if a fleet average strength is below this threshold the fleet will repair
 
     # WAR ECONOMY
-	SHIP_RECRUITMENT_COST_FACTOR = 0.3 # multiplier for how much we care about the cost of ships vs budget
-	REGIMENT_RECRUITMENT_COST_FACTOR = 0.75 # multiplier for how much we care about the cost of regiments vs budget
+	SHIP_RECRUITMENT_COST_FACTOR = 0.5 # multiplier for how much we care about the cost of ships vs budget
+	REGIMENT_RECRUITMENT_COST_FACTOR = 0.5 # multiplier for how much we care about the cost of regiments vs budget
 
-	MONTHLY_MANPOWER_PER_BASE_TAX_REFERENCE = 0.012 # This is how big manpower pool AI wants based on their tax base
-	MONTHLY_SAILORS_PER_BASE_TAX_REFERENCE = 0.00024 # This much monthly_sailors per tax base will be used as "default" reference
+	MONTHLY_MANPOWER_PER_BASE_TAX_REFERENCE = 0.024 # This is how big manpower pool AI wants based on their tax base
+	MONTHLY_SAILORS_PER_BASE_TAX_REFERENCE = 0.00048 # This much monthly_sailors per tax base will be used as "default" reference
 
-	MAX_LOAN_FOR_TROOPS = 0.75 # How many % in debt the AI can be before they stop buying troops with loans
+	MAX_LOAN_FOR_TROOPS = 0.35 # How many % in debt the AI can be before they stop buying troops with loans
 
 
 	DEFAULT_REGULAR_ARMY_PREFERENCE = 1 #Default number at 0% War Balance
-	DEFAULT_LEVY_ARMY_PREFERENCE = 0.5
-	DEFAULT_MERCENARY_ARMY_PREFERENCE = 0.25
+	DEFAULT_LEVY_ARMY_PREFERENCE = 0.25
+	DEFAULT_MERCENARY_ARMY_PREFERENCE = 0.5
 
 	REGULAR_ARMY_PREFERENCE_FACTOR = 0 #How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
-	LEVY_ARMY_PREFERENCE_FACTOR = 0.5 #With negative numbers the reliance on those units will grow instead.
-	MERCENARY_ARMY_PREFERENCE_FACTOR = 1.33
+	LEVY_ARMY_PREFERENCE_FACTOR = 0.75 #With negative numbers the reliance on those units will grow instead.
+	MERCENARY_ARMY_PREFERENCE_FACTOR = 0.9
 
 	DEFAULT_REGULAR_NAVY_PREFERENCE = 1
 	DEFAULT_LEVY_NAVY_PREFERENCE = 0.25
-	DEFAULT_MERCENARY_NAVY_PREFERENCE = 0.25
+	DEFAULT_MERCENARY_NAVY_PREFERENCE = 0.5
 	
 	REGULAR_NAVY_PREFERENCE_FACTOR = 0 #How fast the preference goes down with War Balance increasing. The higher the number the less of those units will be used if we are stronger than the enemy.
-	LEVY_NAVY_PREFERENCE_FACTOR = 0.5 #With negative numbers the reliance on those units will grow instead.
-	MERCENARY_NAVY_PREFERENCE_FACTOR = 1.33
+	LEVY_NAVY_PREFERENCE_FACTOR = 0.75 #With negative numbers the reliance on those units will grow instead.
+	MERCENARY_NAVY_PREFERENCE_FACTOR = 1
 
 	AI_MAINTENANCE_BUDGET_RATIO = 0.5 # How much of monthly income is allocated for maintenance budget of armies and navies
 
 	# ECONOMIC BEHAVIOUR
 	AI_MAX_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.6 # maximum ratio of food locations that is allowed to be cities based on market average market food yield
 
-	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.05 # allowed to build the same type of building in 2% of our locations in parallel
-	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_MINIMUM = 6 # minimum allowed of parallel construction of the same type of building
-	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.25 # Allowed to start new constructions in 5% of our locations each monthly tick
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO = 0.15 # allowed to build the same type of building in 2% of our locations in parallel
+	AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_MINIMUM = 10 # minimum allowed of parallel construction of the same type of building
+	AI_ALLOWED_PARALLEL_TOTAL_CONSTRUCTION_RATIO = 0.5 # Allowed to start new constructions in 5% of our locations each monthly tick
 
 	# GOVERNMENT
 	AI_GOVERNMENT_POWER_LOWER_LIMIT = 90 
-	AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD = 80 			# See defines below
-	AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD = 60 # See defines below
-	AI_SAVING_MODE_VERY_LOW_GOVERNMENT_POWER_GROWTH = 0.9 # Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD 
-	AI_SAVING_MODE_LOW_GOVERNMENT_POWER_GROWTH = 0.6 	# Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD 
+	AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD = 70 			# See defines below
+	AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD = 50 # See defines below
+	AI_SAVING_MODE_VERY_LOW_GOVERNMENT_POWER_GROWTH = 1.5 # Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_CRITICAL_POWER_THRESHOLD 
+	AI_SAVING_MODE_LOW_GOVERNMENT_POWER_GROWTH = 1 	# Government power growth per month target when government power is below AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD 
 	AI_SAVING_MODE_HIGH_GOVERNMENT_POWER_GROWTH = 0.3 	# Government power growth per month target when government power is above AI_SAVING_MODE_GOVERNMENT_POWER_THRESHOLD 
 
 	# CONQUEST DECISION MAKING
-	AI_RELEASE_SUBJECT_AREA_MINIMUM_SIZE = 4 # Minimum owner area size neede for an AI to release that area as a subject
-	SAFE_AMOUNT_OF_ANTAGONISM = 80 #Ai will try not to expand above this, it's NOT their target antagonism when peacing out
-	AI_ANNEX_SUBJECT_DISTANCE_THRESHOLD = 10 # How far it can be between borders until AI does not want to annex a subject
-	PEACE_RELEASE_COUNTRY_GORE_FACTOR = -5 #multiplied by how many new country areas will be created
+	AI_RELEASE_SUBJECT_AREA_MINIMUM_SIZE = 3 # Minimum owner area size neede for an AI to release that area as a subject
+	SAFE_AMOUNT_OF_ANTAGONISM = 100 #Ai will try not to expand above this, it's NOT their target antagonism when peacing out
+	AI_ANNEX_SUBJECT_DISTANCE_THRESHOLD = 25 # How far it can be between borders until AI does not want to annex a subject
+	PEACE_RELEASE_COUNTRY_GORE_FACTOR = -10 #multiplied by how many new country areas will be created
 
 	# WAR SCORE AND PEACE DEALS
 	EXPECTED_WAR_SCORE_BASE = 75 #How much warscore Ai expects to get in a war 
