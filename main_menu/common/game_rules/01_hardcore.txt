@@ -1,6 +1,0 @@
-INJECT:ai_difficulty = {
-	ai_nightmare_difficulty = {
-		apply_modifier = ai:difficulty_ai_nightmare
-		flag = general_rule
-	}
-}

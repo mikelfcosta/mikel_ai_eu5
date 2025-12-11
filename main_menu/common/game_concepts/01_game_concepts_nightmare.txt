@@ -1,3 +1,0 @@
-experienced_player = {
-	texture = "gfx/interface/icons/missions/_default.dds"
-}
